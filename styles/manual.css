@@ -1,0 +1,266 @@
+/* Main Page Section */
+#manual {
+    width: calc(100vw - 268px);
+    max-width: 1650px;
+    height: 720px;
+    position: absolute;
+    top: 196px;
+    left: 218px;
+    display: none; /* Controlled by your JS */
+    flex-direction: column;
+    padding: 0;
+    z-index: 2;
+    box-sizing: border-box;
+}
+
+.manual-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 28px 58px 36px;
+    box-sizing: border-box;
+}
+
+/* 1. Header Layout (Macro & Fullscreen) */
+.header-buttons {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) auto minmax(80px, 1fr);
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.fullscreen-btn {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+    justify-self: end;
+}
+
+.fullscreen-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.fullscreen-btn img {
+    width: 35px;
+    height: 35px;
+    opacity: 0.8;
+}
+
+/* Macro Button Tweak */
+.macro-btn {
+    background-color: #1a7b85;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(26, 123, 133, 0.3);
+}
+
+.macro-btn.active {
+    background-color: #009dff76; /* green = ON */
+    box-shadow: 0 4px 20px rgba(0, 170, 255, 0.6);
+}
+
+.macro-btn {
+    transition: all 0.2s ease;
+}
+
+.macro-btn:active {
+    transform: scale(0.95);
+}
+
+.replay-controls {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.replay-btn {
+    background: #2ecc71;
+    color: #07140c;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 28px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(46, 204, 113, 0.35);
+    transition: all 0.2s ease;
+}
+
+.replay-btn:active {
+    transform: scale(0.95);
+}
+
+.replay-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.replay-status {
+    min-width: 0;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 2. Controls Layout */
+.controls-layout {
+    display: flex;
+    justify-content: center;
+    gap: clamp(180px, 26vw, 430px);
+    width: 100%;
+    align-items: center;
+    flex: 1;
+}
+
+/* D-Pad Styling */
+.dpad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-left: 0;
+}
+
+.dpad-middle {
+    display: flex;
+    gap: 100px; /* Space for the "missing" center */
+}
+
+.d-btn {
+    width: 110px;
+    height: 110px;
+    background: linear-gradient(135deg, #444, #222);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.1s;
+}
+
+.d-btn:active {
+    transform: scale(0.95);
+    background: linear-gradient(135deg, #333, #111);
+}
+
+.d-btn img {
+    width: 50px; /* Scaled to fit inside the 110px button */
+    height: auto;
+}
+
+/* 3. Speed Control & Slider */
+.speed-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    min-width: 220px;
+}
+
+.slider-wrapper {
+    position: relative;
+    height: 350px;
+    width: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.speed-value {
+    position: absolute;
+    left: -45px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    color: #fff;
+    width: 60px;
+    text-align: right;
+}
+
+.vertical-slider {
+    appearance: none;
+    width: 290px; /* This becomes the height because of rotation */
+    height: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    outline: none;
+    border-radius: 10px;
+    transform: rotate(-90deg); 
+}
+
+/* The Green Thumb/Knob */
+.vertical-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    background: #2ecc71;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(46, 204, 113, 0.6);
+    border: 2px solid #fff;
+}
+
+/* 4. Fullscreen Mode adjustments */
+#manual:fullscreen {
+    background: #121212;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    padding: 60px;
+}
+
+#manual:fullscreen .manual-container {
+    padding: 0;
+}
+
+@media (max-width: 1200px) {
+    #manual {
+        left: 190px;
+        width: calc(100vw - 220px);
+    }
+
+    .controls-layout {
+        gap: 120px;
+    }
+
+    .header-buttons {
+        grid-template-columns: 1fr auto auto;
+    }
+}
+.dpad, .dpad * {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none; /* iOS */
+}
+
+.dpad img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+.d-btn {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}

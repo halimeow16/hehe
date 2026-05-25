@@ -1,0 +1,97 @@
+#macro {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+.macro-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin-top: 230px;
+  margin-left: 230px;
+}
+
+/* Command Grid Layout */
+.command-grid {
+  display: flex;
+  flex-wrap: wrap; /* Allows the 'Add' button to drop to next line if needed */
+  gap: 30px;
+  width: 100%;
+}
+
+.command-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 180px;
+}
+
+.command-icon-box {
+  width: 140px;
+  height: 140px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.4));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.command-icon-box:hover {
+  /* scale(1.05) makes it 5% larger. You can use 1.1 for a more dramatic effect. */
+  transform: scale(1.05); 
+  background: rgba(255, 255, 255, 0.15);
+  /* Optional: adds a glow to match the 'grow' feel */
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1); 
+}
+
+.command-icon-box img {
+  width: 80px;
+  height: auto;
+}
+
+/* Execute Button at Bottom */
+.execute-area {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding-bottom: 20px;
+  position: absolute;
+  margin-top: 550px;
+  margin-left: -200px;
+}
+
+.execute-btn {
+  background-color: #5d8a66; /* Muted green from image */
+  border: none;
+  border-radius: 12px;
+  padding: 15px 40px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.execute-btn span {
+  font-family: 'Orbitron';
+  font-size: 24px;
+  color: #fff;
+  letter-spacing: 2px;
+}
+
+.execute-btn img {
+  width: 45px;
+}
+
+.execute-btn:hover {
+  background-color: #6da377;
+}

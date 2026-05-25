@@ -1,0 +1,168 @@
+body{
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-image: url('../assets/images/background.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #DEDEDE;
+  font-family: 'Orbitron', sans-serif;
+  overflow: hidden;
+}
+
+header{
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  left: 30px;
+}
+h1{
+  font-size: 80px;
+  font-weight: 100;
+}
+h2{
+  font-size: 90px;
+  font-weight: 100;
+}
+
+main{
+  display: flex;
+  justify-content: space-evenly;
+  gap: 500px;
+}
+
+
+
+.login-card {
+  width: 633px;
+  height: 628px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 80px;
+  box-sizing: border-box;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  position: relative;
+  left: -100px;
+  background: linear-gradient(
+    to right, 
+    rgba(197, 197, 197, 0.15) 0%, 
+    rgba(0, 0, 0, 0.25) 100%
+  );
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+h3 { margin: 0; font-size: 42px; font-weight: 600; }
+p.subtitle { color: #999; margin: 10px 0 40px 0; font-size: 18px; }
+
+.form-group { width: 100%; margin-bottom: 20px; text-align: left; }
+label { display: block; margin-bottom: 12px; color: #bbb; font-size: 14px; }
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+input[type="text"], input[type="password"] {
+  width: 100%;
+  padding: 18px 20px 18px 50px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  box-sizing: border-box;
+  outline: none;
+}
+input[type="checkbox" i] {
+    accent-color: #ffffff; /* Sets the checkmark background to white */
+    width: 18px;           /* Adjust size to match your design */
+    height: 18px;
+    cursor: pointer;
+}
+
+::placeholder { color: #666; }
+
+.field-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.5;
+}
+
+.flex-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 14px;
+  color: #999;
+  margin: 10px 0 40px 0;
+}
+
+.checkbox-area { display: flex; align-items: center; gap: 10px; }
+.forgot-link { color: #bbb; text-decoration: none; cursor: pointer; }
+
+.signin-btn {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(
+    to right, 
+    rgb(60, 60, 60) 0%, 
+    rgba(0, 0, 0, 0.661) 100%
+  );
+  color: white;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.signin-btn:hover { opacity: 0.9; }
+
+.login-card form {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Ensure images inside the form maintain their layout */
+.user-icon {
+    margin-top: 10px; /* Slight adjustment if needed after padding */
+}
+
+.error-banner {
+  position: absolute; /* 1. Take it out of the layout flow */
+    width: 90%;
+    margin-top: 630px;
+    background: rgba(255, 59, 59, 0.15); /* Muted Red */
+    border: 1px solid rgba(255, 59, 59, 0.5);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #ff9e9e; /* Pale red text */
+    font-size: 14px;
+    animation: shake 0.4s ease-in-out; /* Attention grabber */
+}
+
+/* Add a subtle shake animation for the error */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}

@@ -1,0 +1,57 @@
+/* Layout for the Presets page */
+#presets {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 280px;
+  left: 320px;
+  display: flex; /* JavaScript toggles this to 'flex' */
+  justify-content: flex-start; /* Aligns to the left of the container */
+  align-items: flex-start;    /* Aligns to the top */
+  padding: 40px;
+}
+
+.presets-container {
+  display: flex;
+  flex-direction: row; /* Horizontal alignment */
+  gap: 40px;          /* Space between buttons */
+}
+
+.preset-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.preset-item img{
+    width: 110px;
+}
+
+.preset-item:hover {
+  transform: scale(1.05);
+}
+
+/* Reusing your icon-box style ensures consistency */
+.preset-item .icon-box {
+  width: 200px;
+  height: 200px;
+  /* Ensure the background and glass effect match your images */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.2) 100%);
+}
+
+.preset-item {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.preset-item:active {
+  transform: scale(0.95);
+}
+
+.preset-item.active {
+  border: 1px solid #00c853;
+  box-shadow: 0 0 15px rgba(0, 200, 83, 0.6);
+}
